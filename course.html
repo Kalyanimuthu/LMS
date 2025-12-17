@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Courses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#FAF5FF] text-gray-800">
+
+<!-- 🔐 PAGE PROTECTION -->
+<script>
+  if (!localStorage.getItem("loggedInUser")) {
+    window.location.href = "index.html";
+  }
+</script>
+
+<!-- 🔝 NAVBAR -->
+<nav class="bg-white shadow-md">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-[#9B5DE5]">💜 KK</h1>
+    <div class="flex items-center gap-4">
+      <span class="text-sm">Welcome, <b id="username"></b></span>
+      <button onclick="logout()"
+        class="px-4 py-2 rounded-lg bg-[#F77F00] text-white text-sm">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- 🌟 HERO -->
+<section class="max-w-6xl mx-auto px-6 py-12">
+  <h2 class="text-4xl font-bold text-[#9B5DE5] mb-4">
+    Available Courses
+  </h2>
+  <p class="text-gray-600 mb-10">
+    Choose a course and start learning with step-by-step videos and certification.
+  </p>
+
+  <!-- COURSE CARDS -->
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!-- COURSE 1 -->
+    <div class="bg-white rounded-3xl shadow-xl p-6 flex flex-col justify-between">
+      <div>
+        <h3 class="text-2xl font-semibold mb-2">JavaScript for Beginners</h3>
+        <p class="text-gray-600 mb-4">
+          Learn JavaScript fundamentals with practical examples and projects.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <span class="bg-[#EDE7F6] p-2 rounded-lg text-sm">📹 3 Videos</span>
+          <span class="bg-[#EDE7F6] p-2 rounded-lg text-sm">🎓 Certificate</span>
+        </div>
+      </div>
+
+      <button onclick="openCourse('javascript')"
+        class="mt-4 px-6 py-3 rounded-xl text-white
+        bg-gradient-to-r from-[#9B5DE5] to-[#F77F00]">
+        View Course
+      </button>
+    </div>
+
+    <!-- COURSE 2 -->
+    <div class="bg-white rounded-3xl shadow-xl p-6 flex flex-col justify-between">
+      <div>
+        <h3 class="text-2xl font-semibold mb-2">Python Basics</h3>
+        <p class="text-gray-600 mb-4">
+          Start Python programming from scratch with easy explanations.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <span class="bg-[#EDE7F6] p-2 rounded-lg text-sm">📹 3 Videos</span>
+          <span class="bg-[#EDE7F6] p-2 rounded-lg text-sm">🎓 Certificate</span>
+        </div>
+      </div>
+
+      <button onclick="openCourse('python')"
+        class="mt-4 px-6 py-3 rounded-xl text-white
+        bg-gradient-to-r from-[#9B5DE5] to-[#F77F00]">
+        View Course
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🔻 FOOTER -->
+<footer class="bg-white mt-16 py-6 text-center text-sm text-gray-500">
+  © 2025 KK. All rights reserved.
+</footer>
+
+<!-- SCRIPT -->
+<script>
+  // show logged-in username
+  document.getElementById("username").innerText =
+    localStorage.getItem("loggedInUser");
+
+  function openCourse(course) {
+    window.location.href = `videos.html?course=${course}`;
+  }
+
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>

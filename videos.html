@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #certificateDesign, #certificateDesign * {
+        visibility: visible;
+      }
+      #certificateDesign {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#FAF5FF] text-gray-800">
+
+<!-- 🔐 AUTH PROTECT -->
+<script>
+  if (!localStorage.getItem("loggedInUser")) {
+    window.location.href = "index.html";
+  }
+</script>
+
+<!-- 🔝 NAVBAR -->
+<nav class="bg-white shadow-md">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-[#9B5DE5]">💜 KK</h1>
+    <div class="flex items-center gap-4">
+      <span class="text-sm">Welcome, <b id="username"></b></span>
+      <button onclick="logout()"
+        class="px-4 py-2 rounded-lg bg-[#F77F00] text-white text-sm">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- COURSE HEADER -->
+<section class="max-w-6xl mx-auto px-6 py-8">
+  <h2 id="courseTitle" class="text-4xl font-bold text-[#9B5DE5] mb-2"></h2>
+  <p id="courseDesc" class="text-gray-600 max-w-3xl mb-6"></p>
+
+  <div class="flex gap-4 text-sm">
+    <span class="bg-[#EDE7F6] px-4 py-2 rounded-lg">📹 3 Videos</span>
+    <span class="bg-[#EDE7F6] px-4 py-2 rounded-lg">🎓 Certificate</span>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="max-w-6xl mx-auto px-6 pb-10 grid md:grid-cols-3 gap-6">
+
+  <!-- VIDEO PLAYER -->
+  <div class="md:col-span-2 bg-white rounded-2xl shadow p-6">
+    <h3 id="videoTitle"
+        class="text-xl font-semibold text-[#9B5DE5] mb-4">
+      Select a lesson to start learning
+    </h3>
+
+    <video id="mainVideo" controls class="w-full rounded hidden"
+      onended="videoCompleted()">
+      <source id="videoSource" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- PLAYLIST -->
+  <aside class="bg-white rounded-2xl shadow p-4">
+    <h3 class="font-semibold mb-4">Course Content</h3>
+    <ul id="playlist" class="space-y-3 text-sm"></ul>
+  </aside>
+</div>
+
+<!-- 🎉 COURSE COMPLETED MODAL -->
+<div id="courseModal"
+  class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+
+  <div class="bg-white rounded-2xl w-[95%] max-w-3xl p-6 relative">
+
+    <button onclick="closeModal()"
+      class="absolute top-3 right-3 text-gray-400 hover:text-gray-600">
+      ✕
+    </button>
+
+    <div id="modalStep1" class="text-center">
+      <h2 class="text-3xl font-bold text-[#9B5DE5] mb-3">
+        🎉 Course Completed!
+      </h2>
+      <button onclick="showCertificate()"
+        class="px-8 py-3 rounded-xl text-white
+               bg-gradient-to-r from-[#9B5DE5] to-[#F77F00]">
+        Generate Certificate
+      </button>
+    </div>
+
+    <div id="modalStep2" class="hidden">
+      <div id="certificateDesign"
+        class="border-[6px] border-[#9B5DE5] rounded-3xl p-10 text-center">
+
+        <h1 class="text-4xl font-bold text-[#9B5DE5]">💜 KK</h1>
+        <p class="uppercase tracking-widest text-sm text-gray-500 mb-4">
+          Certificate of Completion
+        </p>
+
+        <p>This certifies that</p>
+        <h2 id="certName" class="text-3xl font-bold text-[#9B5DE5] my-3"></h2>
+        <p>has successfully completed</p>
+        <h3 id="certCourse" class="text-2xl font-semibold text-[#F77F00] mt-2"></h3>
+
+        <p class="mt-6 text-sm text-gray-600">
+          Issued on <span id="issueDate"></span>
+        </p>
+      </div>
+
+      <div class="text-center">
+        <button onclick="window.print()"
+          class="mt-6 px-10 py-3 rounded-xl
+                 bg-gradient-to-r from-[#9B5DE5] to-[#F77F00]
+                 text-white font-semibold">
+          Download Certificate
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+/* ===== USER ===== */
+const username = localStorage.getItem("loggedInUser");
+document.getElementById("username").innerText = username;
+
+/* ===== COURSE DATA ===== */
+const courseData = {
+  javascript: {
+    title: "JavaScript for Beginners",
+    description: "Learn JavaScript fundamentals step by step",
+    videos: [
+      { title: "Introduction to JavaScript", file: "./videos/Javascript.mp4" },
+      { title: "Array Reverse", file: "./videos/Array_Reverse.mp4" },
+      { title: "String Reverse", file: "./videos/String_Reverse.mp4" }
+    ]
+  },
+  python: {
+    title: "Python Basics",
+    description: "Learn Python programming from scratch",
+    videos: [
+      { title: "Introduction to Python", file: "./videos/python_intro.mp4" },
+      { title: "Python Variables", file: "./videos/python_variables.mp4" },
+      { title: "Python Loops", file: "./videos/python_loops.mp4" }
+    ]
+  }
+};
+
+/* ===== COURSE SELECT ===== */
+const params = new URLSearchParams(window.location.search);
+const courseKey = params.get("course") || "javascript";
+const course = courseData[courseKey];
+
+document.getElementById("courseTitle").innerText = course.title;
+document.getElementById("courseDesc").innerText = course.description;
+
+/* ===== USER PROGRESS ===== */
+let users = JSON.parse(localStorage.getItem("users"));
+let unlocked = users[username].progress || 1;
+let currentVideo = null;
+
+/* ===== PLAYLIST BUILD ===== */
+const playlist = document.getElementById("playlist");
+playlist.innerHTML = course.videos.map((v, i) => `
+  <li id="vid${i+1}" onclick="playVideo(${i+1})"
+    class="p-3 rounded-lg ${i+1<=unlocked?'bg-[#EDE7F6] cursor-pointer':'bg-gray-100 opacity-50 cursor-not-allowed'}">
+    ${i+1<=unlocked?'▶':'🔒'} ${v.title}
+  </li>
+`).join("");
+
+/* ===== FUNCTIONS ===== */
+function playVideo(num) {
+  if (num > unlocked) return alert("Complete previous lesson first");
+
+  currentVideo = num;
+  document.getElementById("videoTitle").innerText = course.videos[num-1].title;
+  document.getElementById("videoSource").src = course.videos[num-1].file;
+
+  const video = document.getElementById("mainVideo");
+  video.classList.remove("hidden");
+  video.load();
+  video.play();
+}
+
+function videoCompleted() {
+  if (currentVideo === unlocked && unlocked < course.videos.length) {
+    unlocked++;
+    users[username].progress = unlocked;
+    localStorage.setItem("users", JSON.stringify(users));
+
+    document.getElementById("vid"+unlocked).className =
+      "p-3 rounded-lg bg-[#EDE7F6] cursor-pointer";
+    document.getElementById("vid"+unlocked).innerText =
+      "▶ " + course.videos[unlocked-1].title;
+
+    playVideo(unlocked);
+    return;
+  }
+  if (unlocked === course.videos.length) {
+    document.getElementById("courseModal").classList.remove("hidden");
+  }
+}
+
+function showCertificate() {
+  document.getElementById("modalStep1").classList.add("hidden");
+  document.getElementById("modalStep2").classList.remove("hidden");
+  document.getElementById("certName").innerText = username;
+  document.getElementById("certCourse").innerText = course.title;
+  document.getElementById("issueDate").innerText = new Date().toLocaleDateString();
+}
+
+function closeModal() {
+  document.getElementById("courseModal").classList.add("hidden");
+}
+
+function logout() {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

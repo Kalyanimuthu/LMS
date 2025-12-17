@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Auth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#FAF5FF] min-h-screen flex items-center justify-center">
+
+  <div class="bg-white w-[360px] p-8 rounded-2xl shadow-xl">
+
+    <!-- TITLE -->
+    <h2 class="text-2xl font-bold text-center text-[#9B5DE5] mb-6">
+      💜 KK
+    </h2>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <input id="logUser" placeholder="Username"
+        class="w-full p-2 mb-3 border rounded-lg">
+
+      <input id="logPass" type="password" placeholder="Password"
+        class="w-full p-2 mb-4 border rounded-lg">
+
+      <button type="button"
+  onclick="login()"
+  class="w-full py-2 rounded-lg text-white
+  bg-gradient-to-r from-[#9B5DE5] to-[#F77F00]">
+  Login
+</button>
+
+
+      <p class="text-center text-sm mt-4">
+        New user?
+        <span onclick="showRegister()"
+          class="text-[#F77F00] font-semibold cursor-pointer">
+          Create account
+        </span>
+      </p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerForm" class="hidden">
+      <input id="regUser" placeholder="Username"
+        class="w-full p-2 mb-3 border rounded-lg">
+
+      <input id="regPass" type="password" placeholder="Password"
+        class="w-full p-2 mb-4 border rounded-lg">
+        <p id="regMsg"
+   class="hidden mt-3 text-center text-green-600 font-semibold">
+</p>
+
+      <button type="button"
+  onclick="register()"
+  class="w-full py-2 rounded-lg text-white
+  bg-gradient-to-r from-[#9B5DE5] to-[#F77F00]">
+  Register
+</button>
+
+
+      <p class="text-center text-sm mt-4">
+        Already have account?
+        <span onclick="showLogin()"
+          class="text-[#9B5DE5] font-semibold cursor-pointer">
+          Login
+        </span>
+      </p>
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
